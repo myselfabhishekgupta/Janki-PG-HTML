@@ -50,3 +50,68 @@ footer a:focus-visible { outline-color: #e0bd85 }
 .jp-prose li + li { margin-top: .35rem }
 .jp-prose a { color: #690c2b; font-weight: 600; text-decoration: underline; text-underline-offset: 3px }
 .jp-note { margin-top: 1.5rem; padding: 1rem 1.25rem; border-radius: 1rem; background: #f5e8ec; color: #4f0921; font-size: .875rem }
+
+/* ---------- WhatsApp chat assistant (built by site.js) ---------- */
+.jp-bot-launch { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 60; display: inline-flex; width: 3.75rem; height: 3.75rem; align-items: center; justify-content: center; border: 0; border-radius: 999px; background: #25D366; color: #fff; cursor: pointer; box-shadow: 0 14px 30px -10px rgba(7, 94, 84, .55); transition: transform .2s ease }
+.jp-bot-launch:hover { transform: scale(1.06) }
+.jp-bot-launch:focus-visible { outline: 3px solid #690c2b; outline-offset: 3px }
+.jp-bot-launch::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #25D366; z-index: -1; animation: jp-bot-ping 2.6s ease-out infinite }
+.jp-bot-launch[aria-expanded="true"]::before, .jp-bot-launch.is-seen::before { animation: none }
+.jp-bot-launch .jp-bot-x { display: none }
+.jp-bot-launch[aria-expanded="true"] .jp-bot-wa { display: none }
+.jp-bot-launch[aria-expanded="true"] .jp-bot-x { display: block }
+.jp-bot-dot { position: absolute; top: .1rem; right: .1rem; width: 1.1rem; height: 1.1rem; border-radius: 999px; background: #690c2b; color: #fff; font: 700 .65rem/1.1rem Inter, system-ui, sans-serif; text-align: center; border: 2px solid #fff }
+.jp-bot-launch.is-seen .jp-bot-dot { display: none }
+@keyframes jp-bot-ping { 0% { transform: scale(1); opacity: .55 } 70%, 100% { transform: scale(1.6); opacity: 0 } }
+
+.jp-bot-teaser { position: fixed; right: 1.25rem; bottom: 5.75rem; z-index: 60; max-width: 15rem; padding: .7rem 2rem .7rem .9rem; border-radius: 1rem 1rem .25rem 1rem; background: #fff; color: #1c2321; font: 500 .875rem/1.35 Inter, system-ui, sans-serif; box-shadow: 0 18px 40px -16px rgba(44, 5, 18, .45); cursor: pointer; animation: jp-bot-pop .35s ease both }
+.jp-bot-teaser b { color: #690c2b }
+.jp-bot-teaser button { position: absolute; top: .3rem; right: .3rem; width: 1.6rem; height: 1.6rem; border: 0; border-radius: 999px; background: transparent; color: #6b6b6b; font-size: 1.1rem; line-height: 1; cursor: pointer }
+.jp-bot-teaser button:focus-visible { outline: 2px solid #690c2b }
+
+.jp-bot { position: fixed; right: 1.25rem; bottom: 5.75rem; z-index: 61; display: flex; flex-direction: column; width: min(23rem, calc(100vw - 1.5rem)); height: min(36rem, calc(100vh - 7.5rem)); height: min(36rem, calc(100dvh - 7.5rem)); overflow: hidden; border-radius: 1.25rem; background: #efe7dc; font-family: Inter, system-ui, sans-serif; box-shadow: 0 30px 70px -20px rgba(44, 5, 18, .55); transform-origin: bottom right; animation: jp-bot-pop .28s cubic-bezier(.2, .8, .3, 1.2) both }
+.jp-bot[hidden] { display: none }
+@media (max-width: 480px) { .jp-bot { right: .75rem; bottom: 5.5rem } }
+@keyframes jp-bot-pop { from { opacity: 0; transform: translateY(12px) scale(.92) } }
+.jp-bot-head { display: flex; align-items: center; gap: .75rem; padding: .85rem 1rem; background: #075e54; color: #fff }
+.jp-bot-av { position: relative; flex: none; display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border-radius: 999px; background: #fbf8f2; color: #690c2b; font: 600 1.05rem Fraunces, Georgia, serif }
+.jp-bot-av::after { content: ""; position: absolute; right: 0; bottom: 0; width: .7rem; height: .7rem; border-radius: 999px; background: #25D366; border: 2px solid #075e54 }
+.jp-bot-head p { margin: 0; line-height: 1.2 }
+.jp-bot-head .t { font-weight: 600; font-size: .95rem }
+.jp-bot-head .s { font-size: .75rem; opacity: .85 }
+.jp-bot-close { margin-left: auto; display: grid; width: 2.25rem; height: 2.25rem; place-items: center; border: 0; border-radius: 999px; background: transparent; color: #fff; cursor: pointer }
+.jp-bot-close:hover { background: rgba(255, 255, 255, .12) }
+.jp-bot-close:focus-visible { outline: 2px solid #fff; outline-offset: 1px }
+.jp-bot-log { flex: 1; overflow-y: auto; padding: 1rem .85rem .5rem; display: flex; flex-direction: column; gap: .5rem; background-color: #efe7dc; background-image: radial-gradient(rgba(105, 12, 43, .06) 1px, transparent 1px); background-size: 16px 16px; overscroll-behavior: contain }
+.jp-bot-msg { max-width: 85%; padding: .55rem .75rem; border-radius: .9rem; font-size: .875rem; line-height: 1.45; color: #1c2321; box-shadow: 0 1px 1px rgba(0, 0, 0, .08); animation: jp-bot-in .25s ease both; overflow-wrap: anywhere }
+.jp-bot-msg.bot { align-self: flex-start; background: #fff; border-top-left-radius: .2rem }
+.jp-bot-msg.me { align-self: flex-end; background: #d9fdd3; border-top-right-radius: .2rem }
+.jp-bot-msg a { color: #690c2b; font-weight: 600; text-decoration: underline; text-underline-offset: 2px }
+.jp-bot-msg b { color: #690c2b }
+.jp-bot-msg ul { margin: .35rem 0 0; padding-left: 1.1rem; list-style: disc }
+@keyframes jp-bot-in { from { opacity: 0; transform: translateY(6px) } }
+.jp-bot-typing { display: inline-flex; gap: .25rem; align-self: flex-start; padding: .7rem .8rem; border-radius: .9rem; border-top-left-radius: .2rem; background: #fff }
+.jp-bot-typing i { width: .4rem; height: .4rem; border-radius: 999px; background: #9aa0a0; animation: jp-bot-dots 1s infinite }
+.jp-bot-typing i:nth-child(2) { animation-delay: .15s }
+.jp-bot-typing i:nth-child(3) { animation-delay: .3s }
+@keyframes jp-bot-dots { 0%, 60%, 100% { transform: none; opacity: .5 } 30% { transform: translateY(-3px); opacity: 1 } }
+.jp-bot-chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: .15rem 0 .25rem; animation: jp-bot-in .25s ease both }
+.jp-bot-chip { border: 1px solid rgba(105, 12, 43, .25); border-radius: 999px; background: #fff; padding: .4rem .75rem; color: #690c2b; font: 600 .8rem Inter, system-ui, sans-serif; cursor: pointer; transition: background .15s, color .15s }
+.jp-bot-chip:hover { background: #690c2b; color: #fbf8f2 }
+.jp-bot-chip:focus-visible { outline: 2px solid #690c2b; outline-offset: 2px }
+.jp-bot-chip.wa { border-color: #25D366; color: #075e54 }
+.jp-bot-chip.wa:hover { background: #25D366; color: #fff }
+.jp-bot-send { display: inline-flex; align-items: center; gap: .5rem; margin-top: .5rem; padding: .55rem .95rem; border-radius: 999px; background: #25D366; color: #fff !important; font-weight: 700; text-decoration: none !important }
+.jp-bot-send:hover { background: #1ebe5a }
+.jp-bot-form { display: flex; gap: .5rem; padding: .6rem; background: #f6f2ec; border-top: 1px solid rgba(0, 0, 0, .06) }
+.jp-bot-form label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0) }
+.jp-bot-form input { flex: 1; min-width: 0; border: 1px solid rgba(0, 0, 0, .12); border-radius: 999px; background: #fff; padding: .6rem .95rem; font: 400 .9rem Inter, system-ui, sans-serif; color: #1c2321 }
+.jp-bot-form input:focus { outline: 2px solid #075e54; outline-offset: 0; border-color: transparent }
+.jp-bot-form button { flex: none; display: grid; width: 2.6rem; height: 2.6rem; place-items: center; border: 0; border-radius: 999px; background: #075e54; color: #fff; cursor: pointer }
+.jp-bot-form button:focus-visible { outline: 2px solid #690c2b; outline-offset: 2px }
+.jp-bot-foot { margin: 0; padding: 0 .75rem .5rem; background: #f6f2ec; color: #5b5b5b; font-size: .68rem; text-align: center }
+/* keep the homepage back-to-top button clear of the chat button */
+.jp-top { bottom: 6rem !important }
+@media (prefers-reduced-motion: reduce) {
+  .jp-bot, .jp-bot-msg, .jp-bot-chips, .jp-bot-teaser, .jp-bot-launch::before, .jp-bot-typing i { animation: none !important }
+}
