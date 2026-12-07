@@ -89,10 +89,38 @@
     .jp-chip { position: absolute; z-index: 2; display: flex; align-items: center; gap: .6rem; padding: .6rem .85rem; border-radius: 1rem; background: rgba(255, 255, 255, .96); box-shadow: 0 18px 40px -18px rgba(44, 5, 18, .55); font-size: .8125rem; line-height: 1.2; color: #1c2321; animation: jp-bob 5s ease-in-out infinite }
     .jp-chip strong { display: block; font-family: "Fraunces", ui-serif, Georgia, serif; font-size: 1rem; color: #690c2b }
     .jp-chip-icon { display: inline-flex; width: 2.1rem; height: 2.1rem; align-items: center; justify-content: center; border-radius: .7rem; background: #f5e8ec; color: #690c2b; flex: none }
-    .jp-chip--a { top: 1.5rem; left: -1rem }
-    .jp-chip--b { bottom: 3rem; right: -1rem; animation-delay: -2.5s }
+    .jp-chip--a { top: 3.25rem; left: -1rem }
+    .jp-chip--b { bottom: 4.5rem; right: -1rem; animation-delay: -2.5s }
     @media (min-width: 640px) { .jp-chip--a { left: -2.5rem } .jp-chip--b { right: -2.5rem } }
     @keyframes jp-bob { 0%, 100% { transform: translate3d(0, 0, 40px) } 50% { transform: translate3d(0, -10px, 40px) } }
+
+    /* hero photo story */
+    .jp-show { position: absolute; inset: 0; overflow: hidden; border-radius: 1.5rem; isolation: isolate; background: #2c0512 }
+    .jp-slide { position: absolute; inset: 0; margin: 0; visibility: hidden; z-index: 0; clip-path: circle(0% at var(--cx, 80%) var(--cy, 20%)) }
+    .jp-slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.14); transform-origin: var(--ox, 50%) var(--oy, 50%); transition: transform 7s cubic-bezier(.2, .6, .3, 1) }
+    .jp-slide.is-active { visibility: visible; z-index: 2; clip-path: circle(150% at var(--cx, 80%) var(--cy, 20%)); transition: clip-path 1.15s cubic-bezier(.75, 0, .2, 1) }
+    .jp-slide.is-active img { transform: scale(1.02) }
+    .jp-slide.is-prev { visibility: visible; z-index: 1; clip-path: none }
+    .jp-show::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(to bottom, rgba(44, 5, 18, .45), transparent 22%, transparent 70%, rgba(44, 5, 18, .55)) }
+    .jp-tap { position: absolute; top: 0; bottom: 0; z-index: 4; width: 40%; background: transparent; border: 0; cursor: pointer }
+    .jp-tap--prev { left: 0; cursor: w-resize }
+    .jp-tap--next { right: 0; width: 60%; cursor: e-resize }
+    .jp-tap:focus-visible { outline: 2px solid #e0bd85; outline-offset: -4px; border-radius: 1.5rem }
+    .jp-bars { position: absolute; top: .55rem; left: .75rem; right: 3rem; z-index: 5; display: flex; gap: .3rem }
+    .jp-bar { flex: 1; padding: .5rem 0; background: none; border: 0; cursor: pointer }
+    .jp-bar::before { content: ""; display: block; height: 3px; border-radius: 999px; background: rgba(251, 248, 242, .38) }
+    .jp-bar span { display: block; height: 3px; margin-top: -3px; border-radius: 999px; background: #fbf8f2; transform-origin: left; transform: scaleX(0) }
+    .jp-bar.is-done span { transform: scaleX(1) }
+    .jp-bar:focus-visible { outline: 2px solid #e0bd85; outline-offset: 1px; border-radius: 4px }
+    .jp-pause { position: absolute; top: .35rem; right: .45rem; z-index: 5; display: inline-flex; width: 2.25rem; height: 2.25rem; align-items: center; justify-content: center; border-radius: 999px; border: 0; background: rgba(44, 5, 18, .35); color: #fbf8f2; cursor: pointer; transition: background .2s }
+    .jp-pause:hover { background: rgba(44, 5, 18, .6) }
+    .jp-pause:focus-visible { outline: 2px solid #e0bd85; outline-offset: 2px }
+    .jp-pause .jp-ic-play, .jp-pause[aria-pressed="true"] .jp-ic-pause { display: none }
+    .jp-pause[aria-pressed="true"] .jp-ic-play { display: block }
+    .jp-cap { position: absolute; left: 50%; bottom: 1rem; z-index: 5; transform: translateX(-50%); max-width: 72%; margin: 0; padding: .45rem .95rem; border-radius: 999px; background: rgba(255, 255, 255, .94); color: #690c2b; font-size: .8125rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 10px 24px -12px rgba(44, 5, 18, .6); pointer-events: none }
+    .jp-cap span { display: inline-block }
+    .jp-cap span.is-in { animation: jp-capin .55s cubic-bezier(.2, .7, .2, 1) }
+    @keyframes jp-capin { from { opacity: 0; transform: translateY(.6em) } }
 
     /* stats band */
     .jp-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; overflow: hidden; border-radius: 1.5rem; background: rgba(105, 12, 43, .08); box-shadow: 0 30px 60px -30px rgba(105, 12, 43, .35) }
@@ -195,7 +223,9 @@
     @media (prefers-reduced-motion: reduce) {
       .jp-step-num, .jp-steps-line span, .jp-top, .jp-magnet { transition: none }
       .jp-faq details[open] .jp-faq-body, .jp-bubble.is-pop { animation: none }
-      .jp-chip, .jp-shine::after, .jp-rotator::after, .jp-gate-dot::after { animation: none }
+      .jp-chip, .jp-shine::after, .jp-rotator::after, .jp-gate-dot::after, .jp-cap span.is-in { animation: none }
+      .jp-slide.is-active { transition: none }
+      .jp-slide img { transition: none; transform: none }
       .jp-peek { scroll-behavior: auto }
       .jp-peek-card img, .jp-spot > div:first-child, .jp-amenity > div:first-child { transition: none }
     }
@@ -489,7 +519,37 @@
         <div class="reveal [perspective:1200px]" style="transition-delay: 120ms">
           <div data-tilt="6"
             class="relative mx-auto aspect-[4/5] w-full max-w-sm rounded-3xl shadow-[0_30px_60px_-15px_rgba(105,12,43,0.35)]">
-            <img src="assets/images/front.jpg" width="720" height="900" alt="Janki PG building at Pocket D, SFS Flats, Mayur Vihar Phase 3, Delhi" fetchpriority="high" decoding="async" class="h-full w-full object-cover rounded-3xl">
+            <div class="jp-show" id="jp-show" role="region" aria-roledescription="carousel" aria-label="Photos of Janki PG">
+              <figure class="jp-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 7" data-cap="Our building · SFS Flats">
+                <img src="assets/images/front.jpg" width="720" height="900" alt="Janki PG building at Pocket D, SFS Flats, Mayur Vihar Phase 3, Delhi" fetchpriority="high" decoding="async">
+              </figure>
+              <figure class="jp-slide" role="group" aria-roledescription="slide" aria-label="2 of 7" aria-hidden="true" data-cap="Main gate · 24×7 security">
+                <img src="assets/images/janki-pg-main-gate.jpg" width="721" height="1280" alt="Pocket D SFS main gate with the security cabin and guard" loading="lazy" decoding="async" style="object-position: center 82%">
+              </figure>
+              <figure class="jp-slide" role="group" aria-roledescription="slide" aria-label="3 of 7" aria-hidden="true" data-cap="Room with 3 beds">
+                <img src="assets/images/janki-pg-three-bed-room.jpg" width="722" height="1280" alt="Room with three single beds, white linen and wooden wardrobes" loading="lazy" decoding="async" style="object-position: center 62%">
+              </figure>
+              <figure class="jp-slide" role="group" aria-roledescription="slide" aria-label="4 of 7" aria-hidden="true" data-cap="Balcony room">
+                <img src="assets/images/janki-pg-balcony-room.jpg" width="721" height="1280" alt="Balcony room with a double bed, a single bed and wooden wardrobes" loading="lazy" decoding="async" style="object-position: center 62%">
+              </figure>
+              <figure class="jp-slide" role="group" aria-roledescription="slide" aria-label="5 of 7" aria-hidden="true" data-cap="Double sharing with balcony">
+                <img src="assets/images/double-room-balcony.jpg" width="965" height="1045" alt="Double sharing room with two beds and a door to the balcony" loading="lazy" decoding="async">
+              </figure>
+              <figure class="jp-slide" role="group" aria-roledescription="slide" aria-label="6 of 7" aria-hidden="true" data-cap="Hall room · double sharing">
+                <img src="assets/images/janki-pg-hall-double-room.jpg" width="900" height="1600" alt="Hall room with two single beds and a sitting area" loading="lazy" decoding="async" style="object-position: center 60%">
+              </figure>
+              <figure class="jp-slide" role="group" aria-roledescription="slide" aria-label="7 of 7" aria-hidden="true" data-cap="Kitchen">
+                <img src="assets/images/janki-pg-kitchen.jpg" width="1280" height="720" alt="Janki PG kitchen with stove, chimney and refrigerator" loading="lazy" decoding="async" style="object-position: 45% center">
+              </figure>
+              <button type="button" class="jp-tap jp-tap--prev" data-show-step="-1" aria-label="Previous photo"></button>
+              <button type="button" class="jp-tap jp-tap--next" data-show-step="1" aria-label="Next photo"></button>
+              <div class="jp-bars" id="jp-bars"></div>
+              <button type="button" class="jp-pause" id="jp-pause" aria-label="Pause slideshow" aria-pressed="false">
+                <svg class="jp-ic-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                <svg class="jp-ic-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>
+              </button>
+              <p class="jp-cap" id="jp-cap"><span>Our building · SFS Flats</span></p>
+            </div>
             <div class="jp-chip jp-chip--a" aria-hidden="true"><span class="jp-chip-icon"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#ai:lucide:users"></use></svg></span><span><strong>Female wardens</strong>on-site supervision</span></div>
             <div class="jp-chip jp-chip--b" aria-hidden="true"><span class="jp-chip-icon"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#ai:lucide:shield-check"></use></svg></span><span><strong>From ₹8,499</strong>per month</span></div>
             <div
@@ -1592,6 +1652,99 @@
           });
           btn.addEventListener('pointerleave', function () { btn.style.transform = ''; });
         });
+      }
+
+      // hero photo story: circular reveal from a different corner each time, slow zoom, story bars
+      var show = document.getElementById('jp-show');
+      if (show) {
+        var slides = Array.prototype.slice.call(show.querySelectorAll('.jp-slide'));
+        var barsWrap = document.getElementById('jp-bars');
+        var capEl = document.getElementById('jp-cap');
+        var pauseBtn = document.getElementById('jp-pause');
+        var corners = [[85, 15], [15, 85], [85, 85], [15, 15], [50, 100], [100, 50]];
+        var cur = 0, userPaused = reduce, hovering = false, offscreen = false, prevTimer = null;
+        var bars = slides.map(function (s, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'jp-bar' + (i === 0 ? ' is-active' : '');
+          b.setAttribute('aria-label', 'Show photo ' + (i + 1) + ': ' + s.dataset.cap);
+          b.appendChild(document.createElement('span'));
+          b.addEventListener('click', function () { go(i); });
+          barsWrap.appendChild(b);
+          return b;
+        });
+        function syncPause() {
+          show.classList.toggle('is-paused', userPaused || hovering || offscreen || document.hidden);
+          pauseBtn.setAttribute('aria-pressed', String(userPaused));
+          pauseBtn.setAttribute('aria-label', userPaused ? 'Play slideshow' : 'Pause slideshow');
+        }
+        function go(n) {
+          n = (n + slides.length) % slides.length;
+          if (n === cur) return;
+          var prev = slides[cur], next = slides[n];
+          slides.forEach(function (s) { if (s !== prev) s.classList.remove('is-prev'); });
+          prev.classList.remove('is-active');
+          prev.classList.add('is-prev');
+          prev.setAttribute('aria-hidden', 'true');
+          var c = corners[Math.floor(Math.random() * corners.length)];
+          next.style.setProperty('--cx', c[0] + '%');
+          next.style.setProperty('--cy', c[1] + '%');
+          next.style.setProperty('--ox', (30 + Math.random() * 40) + '%');
+          next.style.setProperty('--oy', (30 + Math.random() * 40) + '%');
+          void next.offsetWidth;
+          next.classList.add('is-active');
+          next.removeAttribute('aria-hidden');
+          clearTimeout(prevTimer);
+          prevTimer = setTimeout(function () { prev.classList.remove('is-prev'); }, 1250);
+          bars.forEach(function (b, i) {
+            b.classList.toggle('is-active', i === n);
+            b.querySelector('span').style.transform = i < n ? 'scaleX(1)' : 'scaleX(0)';
+          });
+          elapsed = 0;
+          var span = capEl.querySelector('span');
+          span.textContent = next.dataset.cap;
+          span.classList.remove('is-in'); void span.offsetWidth; span.classList.add('is-in');
+          cur = n;
+        }
+        // timer: fills the active bar, advances when full, stands still while paused
+        var DUR = 4800, elapsed = 0, last = Date.now();
+        setInterval(function () {
+          var now = Date.now(), dt = now - last; last = now;
+          if (show.classList.contains('is-paused')) return;
+          elapsed += Math.min(dt, 200);
+          var sp = bars[cur].querySelector('span');
+          sp.style.transform = 'scaleX(' + Math.min(1, elapsed / DUR).toFixed(3) + ')';
+          if (elapsed >= DUR) go(cur + 1);
+        }, 50);
+        show.querySelectorAll('[data-show-step]').forEach(function (b) {
+          b.addEventListener('click', function () { if (!swiped) go(cur + +b.dataset.showStep); swiped = false; });
+        });
+        pauseBtn.addEventListener('click', function () { userPaused = !userPaused; syncPause(); });
+        if (finePointer) {
+          show.addEventListener('pointerenter', function () { hovering = true; syncPause(); });
+          show.addEventListener('pointerleave', function () { hovering = false; syncPause(); });
+        }
+        show.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+        });
+        var sx = null, swiped = false;
+        show.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; swiped = false; }, { passive: true });
+        show.addEventListener('touchend', function (e) {
+          if (sx === null) return;
+          var dx = e.changedTouches[0].clientX - sx;
+          if (Math.abs(dx) > 40) { swiped = true; go(cur + (dx < 0 ? 1 : -1)); }
+          sx = null;
+        });
+        document.addEventListener('visibilitychange', syncPause);
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) { offscreen = !en[0].isIntersecting; syncPause(); }, { threshold: 0.2 }).observe(show);
+        }
+        // fetch the other photos once the page has loaded, so each reveal is instant
+        window.addEventListener('load', function () {
+          slides.forEach(function (s) { var im = s.querySelector('img'); if (im.loading === 'lazy') im.loading = 'eager'; });
+        });
+        syncPause();
       }
 
       // WhatsApp message builder
