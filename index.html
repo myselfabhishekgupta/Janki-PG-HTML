@@ -17,12 +17,13 @@
   <link rel="canonical" href="https://www.jankipg.com/">
   <title>Girls PG in Mayur Vihar Phase 3, Delhi — A/C &amp; Non-A/C Rooms | Janki PG</title>
   <meta name="description"
-    content="unique meta description for the home page — safe, comfortable Girls PG accommodation in Pocket D, SFS Flats, Mayur Vihar Phase 3, Delhi with A/C and Non-A/C rooms.">
+    content="Safe, comfortable Girls PG in Pocket D, SFS Flats, Mayur Vihar Phase 3, Delhi. A/C and Non-A/C rooms, from ₹8,499/month.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.jankipg.com/">
   <meta property="og:title" content="Girls PG in Mayur Vihar Phase 3, Delhi — A/C &amp; Non-A/C Rooms | Janki PG">
   <meta property="og:description"
-    content="unique meta description for the home page — safe, comfortable Girls PG accommodation in Pocket D, SFS Flats, Mayur Vihar Phase 3, Delhi with A/C and Non-A/C rooms.">
+    content="Safe, comfortable Girls PG in Pocket D, SFS Flats, Mayur Vihar Phase 3, Delhi. A/C and Non-A/C rooms, from ₹8,499/month.">
+  <meta property="og:image" content="https://www.jankipg.com/assets/images/front.png">
   <link rel="stylesheet" href="assets/css/style.css">
   <style>
     .marquee-track[data-astro-cid-mc3kwml5] {
@@ -49,6 +50,140 @@
         animation: none
       }
     }
+
+    /* ===== Homepage motion & interactivity (jp-*) ===== */
+    .jp-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 70; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #d4a65b, #e6a3ae, #690c2b); pointer-events: none }
+    header.jp-scrolled { box-shadow: 0 10px 30px -18px rgba(105, 12, 43, .45) }
+
+    /* live gate status pill */
+    .jp-gate { display: inline-flex; align-items: center; gap: .55rem; margin-top: 1.25rem; padding: .45rem .9rem .45rem .7rem; border-radius: 999px; background: #fff; box-shadow: 0 8px 24px -14px rgba(105, 12, 43, .45); border: 1px solid rgba(105, 12, 43, .08); font-size: .8125rem; font-weight: 500; color: #1c2321 }
+    .jp-gate-dot { position: relative; width: .6rem; height: .6rem; border-radius: 999px; background: #16a34a; flex: none }
+    .jp-gate-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: jp-ping 1.8s cubic-bezier(0, 0, .2, 1) infinite }
+    .jp-gate.is-closed .jp-gate-dot { background: #d4a65b }
+    @keyframes jp-ping { 75%, 100% { transform: scale(2.4); opacity: 0 } }
+
+    /* rotating hero word */
+    .jp-rotator { position: relative; display: inline-block; color: #b3853f; white-space: nowrap }
+    .jp-rotator-word { display: inline-block; transition: opacity .35s ease, transform .35s ease }
+    .jp-rotator-word.is-out { opacity: 0; transform: translateY(-.35em) }
+    .jp-rotator-word.is-in { opacity: 0; transform: translateY(.35em) }
+    .jp-rotator::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.08em; height: .12em; border-radius: 999px; background: linear-gradient(90deg, #d4a65b, #e6a3ae); transform-origin: left; animation: jp-underline 3.2s ease-in-out infinite }
+    @keyframes jp-underline { 0% { transform: scaleX(0) } 20%, 80% { transform: scaleX(1) } 100% { transform: scaleX(0); transform-origin: right } }
+
+    /* floating fact chips on hero photo */
+    .jp-chip { position: absolute; z-index: 2; display: flex; align-items: center; gap: .6rem; padding: .6rem .85rem; border-radius: 1rem; background: rgba(255, 255, 255, .96); box-shadow: 0 18px 40px -18px rgba(44, 5, 18, .55); font-size: .8125rem; line-height: 1.2; color: #1c2321; animation: jp-bob 5s ease-in-out infinite }
+    .jp-chip strong { display: block; font-family: "Fraunces", ui-serif, Georgia, serif; font-size: 1rem; color: #690c2b }
+    .jp-chip-icon { display: inline-flex; width: 2.1rem; height: 2.1rem; align-items: center; justify-content: center; border-radius: .7rem; background: #f5e8ec; color: #690c2b; flex: none }
+    .jp-chip--a { top: 1.5rem; left: -1rem }
+    .jp-chip--b { bottom: 3rem; right: -1rem; animation-delay: -2.5s }
+    @media (min-width: 640px) { .jp-chip--a { left: -2.5rem } .jp-chip--b { right: -2.5rem } }
+    @keyframes jp-bob { 0%, 100% { transform: translate3d(0, 0, 40px) } 50% { transform: translate3d(0, -10px, 40px) } }
+
+    /* stats band */
+    .jp-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; overflow: hidden; border-radius: 1.5rem; background: rgba(105, 12, 43, .08); box-shadow: 0 30px 60px -30px rgba(105, 12, 43, .35) }
+    @media (min-width: 1024px) { .jp-stats { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+    .jp-stat { background: #fff; padding: 1.5rem 1.25rem; text-align: center; transition: background .3s }
+    .jp-stat:hover { background: #fffaf0 }
+    .jp-stat-num { font-family: "Fraunces", ui-serif, Georgia, serif; font-weight: 600; font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.1; color: #690c2b; font-variant-numeric: tabular-nums }
+    .jp-stat-label { margin-top: .35rem; font-size: .8125rem; color: rgba(28, 35, 33, .65) }
+
+    /* spotlight + icon motion on cards */
+    .jp-spot { position: relative; overflow: hidden }
+    .jp-spot::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 166, 91, .22), transparent 65%) }
+    .jp-spot:hover::before { opacity: 1 }
+    .jp-spot > div:first-child { transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), background-color .3s, color .3s }
+    .jp-spot:hover > div:first-child { transform: rotate(-8deg) scale(1.12); background: #690c2b; color: #fbf8f2 }
+    .jp-amenity { transition: box-shadow .3s }
+    .jp-amenity > div:first-child { transition: transform .4s cubic-bezier(.34, 1.56, .64, 1), background-color .3s }
+    .jp-amenity:hover > div:first-child { transform: translateY(-4px) scale(1.12); background: #d4a65b }
+
+    /* photo peek carousel */
+    .jp-peek { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: .5rem 1rem 1.5rem; scrollbar-width: none; cursor: grab }
+    .jp-peek::-webkit-scrollbar { display: none }
+    .jp-peek.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto }
+    .jp-peek-card { position: relative; flex: none; width: 15rem; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 1.25rem; scroll-snap-align: center; box-shadow: 0 25px 45px -25px rgba(44, 5, 18, .6); background: #f5e8ec }
+    @media (min-width: 640px) { .jp-peek-card { width: 17rem } }
+    .jp-peek-head { align-items: flex-end }
+    .jp-peek-card figure { margin: 0; height: 100% }
+    .jp-peek-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1); user-select: none; -webkit-user-drag: none }
+    .jp-peek-card:hover img, .jp-peek-card:focus-visible img { transform: scale(1.08) }
+    .jp-peek-card figcaption { position: absolute; inset: auto 0 0 0; padding: 2.5rem 1rem .9rem; color: #fbf8f2; font-weight: 600; font-size: .9rem; background: linear-gradient(to top, rgba(44, 5, 18, .85), transparent) }
+    .jp-peek-btn { display: inline-flex; width: 2.75rem; height: 2.75rem; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid #690c2b; color: #690c2b; background: #fff; transition: background .2s, color .2s, transform .2s }
+    .jp-peek-btn:hover { background: #690c2b; color: #fbf8f2 }
+    .jp-peek-btn:active { transform: scale(.92) }
+
+    /* shimmer on primary CTA */
+    .jp-shine { position: relative; overflow: hidden; isolation: isolate }
+    .jp-shine::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .55) 50%, transparent 70%); transform: translateX(-120%); animation: jp-shine 3.5s ease-in-out infinite }
+    @keyframes jp-shine { 60%, 100% { transform: translateX(120%) } }
+
+    /* move-in steps */
+    .jp-steps { position: relative; display: grid; gap: 1.5rem; margin: 0; padding: 0; list-style: none }
+    #jp-steps { margin-top: 3rem }
+    @media (min-width: 768px) { .jp-steps { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+    .jp-steps-line { display: none }
+    @media (min-width: 768px) {
+      .jp-steps-line { display: block; position: absolute; top: calc(1.625rem - 1.5px); left: 12.5%; right: 12.5%; height: 3px; border-radius: 999px; background: rgba(105, 12, 43, .1); overflow: hidden }
+      .jp-steps-line span { position: absolute; inset: 0; background: linear-gradient(90deg, #d4a65b, #690c2b); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .2s linear }
+    }
+    .jp-step { position: relative; text-align: center }
+    .jp-step-num { position: relative; z-index: 1; display: flex; margin: 0 auto; width: 3.25rem; height: 3.25rem; align-items: center; justify-content: center; border-radius: 999px; background: #fff; border: 2px solid rgba(105, 12, 43, .15); font-family: "Fraunces", ui-serif, Georgia, serif; font-size: 1.25rem; font-weight: 600; color: #690c2b; transition: background .4s, color .4s, border-color .4s, transform .4s cubic-bezier(.34, 1.56, .64, 1) }
+    .jp-step.is-on .jp-step-num { background: #690c2b; border-color: #690c2b; color: #fbf8f2; transform: scale(1.1) }
+    .jp-step h3 { margin-top: 1rem; font-family: "Fraunces", ui-serif, Georgia, serif; font-size: 1.125rem; font-weight: 600; color: #690c2b }
+    .jp-step p { margin: .5rem auto 0; max-width: 16rem; font-size: .875rem; color: rgba(28, 35, 33, .7) }
+    .jp-step-link { display: inline-block; margin-top: .6rem; font-size: .875rem; font-weight: 600; color: #690c2b; text-decoration: underline; text-underline-offset: 3px }
+
+    /* FAQ + builder */
+    .jp-ask { display: grid; gap: 2.5rem; margin-top: 3rem }
+    @media (min-width: 1024px) { .jp-ask { grid-template-columns: 1.15fr 1fr; align-items: start } }
+    .jp-faq details { border-radius: 1rem; background: #fff; box-shadow: 0 12px 30px -22px rgba(105, 12, 43, .45); border: 1px solid rgba(105, 12, 43, .06); transition: box-shadow .3s }
+    .jp-faq details + details { margin-top: .75rem }
+    .jp-faq details[open] { box-shadow: 0 20px 40px -24px rgba(105, 12, 43, .55) }
+    .jp-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; cursor: pointer; list-style: none; font-weight: 600; color: #1c2321; border-radius: 1rem }
+    .jp-faq summary::-webkit-details-marker { display: none }
+    .jp-faq summary:focus-visible { outline: 2px solid #690c2b; outline-offset: 2px }
+    .jp-faq summary::after { content: "+"; flex: none; display: inline-flex; width: 1.75rem; height: 1.75rem; align-items: center; justify-content: center; border-radius: 999px; background: #f5e8ec; color: #690c2b; font-size: 1.15rem; line-height: 1; transition: transform .3s, background .3s, color .3s }
+    .jp-faq details[open] summary::after { transform: rotate(45deg); background: #690c2b; color: #fbf8f2 }
+    .jp-faq-body { padding: 0 1.25rem 1.1rem; font-size: .9rem; color: rgba(28, 35, 33, .75) }
+    .jp-faq details[open] .jp-faq-body { animation: jp-drop .35s ease }
+    @keyframes jp-drop { from { opacity: 0; transform: translateY(-6px) } }
+
+    .jp-builder { border-radius: 1.5rem; background: #2c0512; color: #fbf8f2; padding: 1.5rem; box-shadow: 0 30px 60px -30px rgba(44, 5, 18, .8) }
+    @media (min-width: 640px) { .jp-builder { padding: 2rem } }
+    .jp-builder fieldset { border: 0; margin: 1.1rem 0 0; padding: 0; min-width: 0 }
+    .jp-builder legend { font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #e0bd85 }
+    .jp-pills { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem }
+    .jp-pill input { position: absolute; opacity: 0; width: 1px; height: 1px }
+    .jp-pill span { display: inline-flex; align-items: center; min-height: 2.5rem; padding: .4rem .95rem; border-radius: 999px; border: 1px solid rgba(251, 248, 242, .25); font-size: .875rem; cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .2s }
+    .jp-pill span:hover { border-color: #e0bd85 }
+    .jp-pill input:checked + span { background: #d4a65b; border-color: #d4a65b; color: #2c0512; font-weight: 600; transform: scale(1.04) }
+    .jp-pill input:focus-visible + span { outline: 2px solid #fbf8f2; outline-offset: 2px }
+    .jp-bubble-wrap { margin-top: 1.5rem; padding: 1rem; border-radius: 1rem; background: #ece5dd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23d9cfc4'/%3E%3C/svg%3E") }
+    .jp-bubble { position: relative; margin-left: auto; max-width: 92%; padding: .65rem .85rem 1.2rem; border-radius: .9rem .2rem .9rem .9rem; background: #dcf8c6; color: #1c2321; font-size: .875rem; line-height: 1.45; box-shadow: 0 1px 1px rgba(0, 0, 0, .12); white-space: pre-line }
+    .jp-bubble time { position: absolute; right: .6rem; bottom: .3rem; font-size: .65rem; color: rgba(28, 35, 33, .5) }
+    .jp-bubble.is-pop { animation: jp-pop .3s ease }
+    @keyframes jp-pop { 0% { transform: scale(.97); opacity: .6 } }
+    .jp-send { display: flex; width: 100%; margin-top: 1rem; min-height: 3rem; align-items: center; justify-content: center; gap: .5rem; border-radius: 999px; background: #25d366; color: #0b3d1f; font-weight: 700; font-size: .95rem; transition: filter .2s, transform .2s }
+    .jp-send:hover { filter: brightness(1.05); transform: translateY(-1px) }
+
+    /* back to top with progress ring */
+    .jp-top { position: fixed; right: 1.5rem; bottom: 6rem; z-index: 50; display: inline-flex; width: 3rem; height: 3rem; align-items: center; justify-content: center; border-radius: 999px; background: #fff; color: #690c2b; box-shadow: 0 12px 30px -12px rgba(44, 5, 18, .5); opacity: 0; transform: translateY(12px) scale(.9); pointer-events: none; transition: opacity .3s, transform .3s }
+    @media (min-width: 768px) { .jp-top { bottom: 1.5rem } }
+    .jp-top.is-shown { opacity: 1; transform: none; pointer-events: auto }
+    .jp-top:hover { background: #690c2b; color: #fbf8f2 }
+    .jp-top:focus-visible { outline: 2px solid #690c2b; outline-offset: 3px }
+    .jp-top svg.jp-ring { position: absolute; inset: 0; transform: rotate(-90deg) }
+    .jp-top svg.jp-ring circle { fill: none; stroke: #d4a65b; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 138.2; stroke-dashoffset: var(--ring, 138.2) }
+
+    .jp-magnet { transition: transform .25s cubic-bezier(.2, .7, .2, 1), background-color .15s, color .15s }
+
+    @media (prefers-reduced-motion: reduce) {
+      .jp-step-num, .jp-steps-line span, .jp-top, .jp-magnet { transition: none }
+      .jp-faq details[open] .jp-faq-body, .jp-bubble.is-pop { animation: none }
+      .jp-chip, .jp-shine::after, .jp-rotator::after, .jp-gate-dot::after { animation: none }
+      .jp-peek { scroll-behavior: auto }
+      .jp-peek-card img, .jp-spot > div:first-child, .jp-amenity > div:first-child { transition: none }
+    }
   </style>
   <!-- Meta Pixel Code -->
   <script>
@@ -72,6 +207,7 @@
 <body><a href="#main-content"
     class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-maroon-500 focus:px-4 focus:py-2 focus:text-cream">Skip
     to content</a>
+  <div class="jp-progress" id="jp-progress" aria-hidden="true"></div>
   <header class="sticky top-0 z-50 border-b border-maroon-50 bg-cream/90 backdrop-blur-sm" style="--header-h: 64px;">
     <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"><a href="index.html"
         class="flex items-center gap-2.5"><img src="assets/images/logo-badge.webp" alt loading="lazy" decoding="async"
@@ -157,7 +293,7 @@
         type="module">var e = document.getElementById(`mobile-menu-toggle`), t = document.getElementById(`mobile-menu-panel`), n = document.getElementById(`icon-open`), r = document.getElementById(`icon-close`); e?.addEventListener(`click`, () => { let i = e.getAttribute(`aria-expanded`) === `true`; e.setAttribute(`aria-expanded`, String(!i)), t?.classList.toggle(`hidden`, i), n?.classList.toggle(`hidden`, !i), r?.classList.toggle(`hidden`, i) }), t?.querySelectorAll(`a`).forEach(i => { i.addEventListener(`click`, () => { e?.setAttribute(`aria-expanded`, `false`), t.classList.add(`hidden`), n?.classList.remove(`hidden`), r?.classList.add(`hidden`) }) });</script>
     </div>
   </header>
-  <main id="main-content">
+  <main id="main-content" tabindex="-1" style="outline:none">
     <section class="relative overflow-hidden bg-cream pb-20 pt-14 sm:pb-28 sm:pt-20"><!-- decorative depth layers -->
       <div class="pointer-events-none absolute inset-0 -z-10">
         <div class="absolute -left-24 -top-16 h-72 w-72 rounded-full bg-gold-100/70 blur-2xl sm:animate-float-slower">
@@ -171,15 +307,15 @@
           <p class="text-sm font-semibold uppercase tracking-wide text-gold-600">
             <!-- awaiting client copy -->Girls PG · Pocket D, SFS Flats, Mayur Vihar Phase 3, Delhi
           </p>
-          <h1 class="mt-4 font-display text-4xl font-semibold leading-tight text-maroon-500 sm:text-5xl">A safe,
-            comfortable home away from home for your daughter</h1>
+          <h1 class="mt-4 font-display text-4xl font-semibold leading-tight text-maroon-500 sm:text-5xl"><span class="sr-only">A safe, comfortable place for your daughter to live and study</span><span aria-hidden="true">A safe, comfortable place for your daughter to <span class="jp-rotator"><span class="jp-rotator-word" id="jp-rotator-word">live and study</span></span></span></h1>
+          <p class="jp-gate" id="jp-gate" role="status"><span class="jp-gate-dot" aria-hidden="true"></span><span id="jp-gate-text">Gate open 5:00 AM – 9:30 PM</span></p>
           <p class="mx-auto mt-5 max-w-lg text-base text-ink/70 sm:text-lg">
             <!-- awaiting client copy — concrete, checkable claims once details are confirmed -->A/C and
             Non-A/C sharing rooms, CCTV-covered premises, and a female-only staff — built for parents who want to know
             exactly who's watching the gate at night.
           </p>
           <div class="mt-8 flex flex-wrap gap-3"><a href="enquiry" data-enquiry-trigger="true"
-              class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-150 bg-maroon-500 text-cream hover:bg-maroon-600">Enquire</a><a
+              class="jp-shine jp-magnet inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-150 bg-maroon-500 text-cream hover:bg-maroon-600">Enquire</a><a
               href="https://wa.me/917840030136?text=Hi%2C%20I'm%20interested%20in%20Janki%20PG." target="_blank"
               rel="noopener noreferrer"
               class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-150 bg-gold-500 text-maroon-900 hover:bg-gold-600">WhatsApp</a><a
@@ -191,12 +327,36 @@
           <div data-tilt="6"
             class="relative mx-auto aspect-[4/5] w-full max-w-sm rounded-3xl shadow-[0_30px_60px_-15px_rgba(105,12,43,0.35)]">
             <img src="assets/images/front.png" alt="Exterior view of Janki PG" class="h-full w-full object-cover rounded-3xl">
+            <div class="jp-chip jp-chip--a" aria-hidden="true"><span class="jp-chip-icon"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#ai:lucide:users"></use></svg></span><span><strong>Female wardens</strong>on-site supervision</span></div>
+            <div class="jp-chip jp-chip--b" aria-hidden="true"><span class="jp-chip-icon"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#ai:lucide:shield-check"></use></svg></span><span><strong>From ₹8,499</strong>per month</span></div>
             <div
               class="absolute -bottom-6 -left-6 h-20 w-20 rounded-2xl bg-gold-500 shadow-lg sm:animate-float-slow sm:h-24 sm:w-24">
             </div>
             <div
               class="absolute -right-4 -top-4 h-14 w-14 rounded-full bg-rose-400/80 shadow-lg sm:animate-float-slower">
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="bg-cream" aria-label="Janki PG at a glance">
+      <div class="reveal mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="jp-stats">
+          <div class="jp-stat">
+            <p class="jp-stat-num">₹<span data-count="8499" data-format="inr">8,499</span></p>
+            <p class="jp-stat-label">Starting rent per month</p>
+          </div>
+          <div class="jp-stat">
+            <p class="jp-stat-num"><span data-count="4">4</span></p>
+            <p class="jp-stat-label">Sharing options, single to 4-sharing</p>
+          </div>
+          <div class="jp-stat">
+            <p class="jp-stat-num"><span data-count="100">100</span>%</p>
+            <p class="jp-stat-label">Female wardens</p>
+          </div>
+          <div class="jp-stat">
+            <p class="jp-stat-num">9:30 PM</p>
+            <p class="jp-stat-label">Gate closes every night</p>
           </div>
         </div>
       </div>
@@ -212,7 +372,7 @@
         <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 [perspective:1200px]">
           <div class="reveal" style="transition-delay: 0ms">
             <div data-tilt="8"
-              class="h-full rounded-2xl bg-white p-6 shadow-[0_20px_40px_-20px_rgba(105,12,43,0.25)] ring-1 ring-maroon-500/5">
+              class="jp-spot h-full rounded-2xl bg-white p-6 shadow-[0_20px_40px_-20px_rgba(105,12,43,0.25)] ring-1 ring-maroon-500/5">
               <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-maroon-50 text-maroon-500">
                 <svg width="1em" height="1em" class="h-6 w-6" data-icon="lucide:shield-check">
                   <symbol id="ai:lucide:shield-check" viewBox="0 0 24 24">
@@ -227,13 +387,12 @@
                 </svg>
               </div>
               <h3 class="mt-4 font-display text-lg font-semibold text-maroon-500">CCTV-covered premises</h3>
-              <p class="mt-2 text-sm text-ink/70">entry, common areas, and corridors monitored — confirm
-                exact coverage before launch.</p>
+              <p class="mt-2 text-sm text-ink/70">The premises are covered by CCTV cameras.</p>
             </div>
           </div>
           <div class="reveal" style="transition-delay: 80ms">
             <div data-tilt="8"
-              class="h-full rounded-2xl bg-white p-6 shadow-[0_20px_40px_-20px_rgba(105,12,43,0.25)] ring-1 ring-maroon-500/5">
+              class="jp-spot h-full rounded-2xl bg-white p-6 shadow-[0_20px_40px_-20px_rgba(105,12,43,0.25)] ring-1 ring-maroon-500/5">
               <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-maroon-50 text-maroon-500">
                 <svg width="1em" height="1em" class="h-6 w-6" data-icon="lucide:users">
                   <symbol id="ai:lucide:users" viewBox="0 0 24 24">
@@ -254,7 +413,7 @@
           </div>
           <div class="reveal" style="transition-delay: 160ms">
             <div data-tilt="8"
-              class="h-full rounded-2xl bg-white p-6 shadow-[0_20px_40px_-20px_rgba(105,12,43,0.25)] ring-1 ring-maroon-500/5">
+              class="jp-spot h-full rounded-2xl bg-white p-6 shadow-[0_20px_40px_-20px_rgba(105,12,43,0.25)] ring-1 ring-maroon-500/5">
               <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-maroon-50 text-maroon-500">
                 <svg width="1em" height="1em" class="h-6 w-6" data-icon="lucide:door-closed">
                   <symbol id="ai:lucide:door-closed" viewBox="0 0 24 24">
@@ -265,13 +424,12 @@
                 </svg>
               </div>
               <h3 class="mt-4 font-display text-lg font-semibold text-maroon-500">Gated entry &amp; timings</h3>
-              <p class="mt-2 text-sm text-ink/70">gate closing time awaiting confirmation — see House Rules
-                page.</p>
+              <p class="mt-2 text-sm text-ink/70">The gate is open from 5:00 AM to 9:30 PM. See House Rules for details.</p>
             </div>
           </div>
           <div class="reveal" style="transition-delay: 240ms">
             <div data-tilt="8"
-              class="h-full rounded-2xl bg-white p-6 shadow-[0_20px_40px_-20px_rgba(105,12,43,0.25)] ring-1 ring-maroon-500/5">
+              class="jp-spot h-full rounded-2xl bg-white p-6 shadow-[0_20px_40px_-20px_rgba(105,12,43,0.25)] ring-1 ring-maroon-500/5">
               <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-maroon-50 text-maroon-500">
                 <svg width="1em" height="1em" class="h-6 w-6" data-icon="lucide:utensils">
                   <symbol id="ai:lucide:utensils" viewBox="0 0 24 24">
@@ -283,12 +441,12 @@
                 </svg>
               </div>
               <h3 class="mt-4 font-display text-lg font-semibold text-maroon-500">Home-style meals</h3>
-              <p class="mt-2 text-sm text-ink/70">veg/non-veg details and meal timings to be confirmed.</p>
+              <p class="mt-2 text-sm text-ink/70">Ask us for the current menu and meal timings.</p>
             </div>
           </div>
           <div class="reveal" style="transition-delay: 320ms">
             <div data-tilt="8"
-              class="h-full rounded-2xl bg-white p-6 shadow-[0_20px_40px_-20px_rgba(105,12,43,0.25)] ring-1 ring-maroon-500/5">
+              class="jp-spot h-full rounded-2xl bg-white p-6 shadow-[0_20px_40px_-20px_rgba(105,12,43,0.25)] ring-1 ring-maroon-500/5">
               <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-maroon-50 text-maroon-500">
                 <svg width="1em" height="1em" class="h-6 w-6" data-icon="lucide:wifi">
                   <symbol id="ai:lucide:wifi" viewBox="0 0 24 24">
@@ -305,7 +463,7 @@
           </div>
           <div class="reveal" style="transition-delay: 400ms">
             <div data-tilt="8"
-              class="h-full rounded-2xl bg-white p-6 shadow-[0_20px_40px_-20px_rgba(105,12,43,0.25)] ring-1 ring-maroon-500/5">
+              class="jp-spot h-full rounded-2xl bg-white p-6 shadow-[0_20px_40px_-20px_rgba(105,12,43,0.25)] ring-1 ring-maroon-500/5">
               <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-maroon-50 text-maroon-500">
                 <svg width="1em" height="1em" class="h-6 w-6" data-icon="lucide:map-pin">
                   <symbol id="ai:lucide:map-pin" viewBox="0 0 24 24">
@@ -320,8 +478,7 @@
                 </svg>
               </div>
               <h3 class="mt-4 font-display text-lg font-semibold text-maroon-500">Well-connected location</h3>
-              <p class="mt-2 text-sm text-ink/70">distances to nearby colleges and transit — see Contact
-                page.</p>
+              <p class="mt-2 text-sm text-ink/70">In Mayur Vihar Phase 3, Delhi. See the Contact page for a map and directions.</p>
             </div>
           </div>
         </div>
@@ -331,9 +488,9 @@
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="reveal mx-auto max-w-2xl text-center">
           <p class="text-sm font-semibold uppercase tracking-wide text-gold-600">Rooms & Pricing</p>
-          <h2 class="mt-2 font-display text-3xl font-semibold text-maroon-500 sm:text-4xl">Budget friendly</h2>
-          <p class="mt-3 text-ink/70">A/C and Non-A/C rooms, single to triple sharing. Prices shown are monthly starting
-            rates.</p>
+          <h2 class="mt-2 font-display text-3xl font-semibold text-maroon-500 sm:text-4xl">Rooms from ₹8,499 a month</h2>
+          <p class="mt-3 text-ink/70">4-sharing rooms start at ₹8,499/month. A/C and Non-A/C rooms are also available,
+            from single to triple sharing.</p>
         </div>
         <div class="mt-12 grid gap-6 sm:grid-cols-2 [perspective:1200px]">
           <div class="reveal" style="transition-delay: 0ms">
@@ -379,6 +536,33 @@
         </div>
       </div>
     </section>
+    <section class="bg-cream py-16 sm:py-24" aria-labelledby="jp-peek-heading">
+      <div class="jp-peek-head mx-auto flex max-w-6xl flex-wrap justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div class="reveal max-w-xl">
+          <p class="text-sm font-semibold uppercase tracking-wide text-gold-600">Take a peek inside</p>
+          <h2 id="jp-peek-heading" class="mt-2 font-display text-3xl font-semibold text-maroon-500 sm:text-4xl">Real photos, taken on site</h2>
+          <p class="mt-3 text-ink/70">Drag, swipe, or use the arrows to look around before you visit.</p>
+        </div>
+        <div class="reveal flex gap-2">
+          <button type="button" class="jp-peek-btn" data-peek="-1" aria-label="Previous photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button type="button" class="jp-peek-btn" data-peek="1" aria-label="Next photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+      </div>
+      <div class="reveal mx-auto mt-8 max-w-6xl">
+        <div class="jp-peek" id="jp-peek" tabindex="0" role="region" aria-label="Photo strip of Janki PG">
+          <a href="gallery.html" class="jp-peek-card"><figure><img src="assets/images/main gate.jpeg" width="721" height="1280" alt="Main gate of Janki PG" loading="lazy" decoding="async" draggable="false"><figcaption>Main gate</figcaption></figure></a>
+          <a href="gallery.html" class="jp-peek-card"><figure><img src="assets/images/tower.jpeg" width="720" height="1280" alt="The residential tower at SFS Flats" loading="lazy" decoding="async" draggable="false"><figcaption>Our tower</figcaption></figure></a>
+          <a href="gallery.html" class="jp-peek-card"><figure><img src="assets/images/balcon bed.jpeg" width="721" height="1280" alt="Bed beside the balcony in a resident room" loading="lazy" decoding="async" draggable="false"><figcaption>Balcony room</figcaption></figure></a>
+          <a href="gallery.html" class="jp-peek-card"><figure><img src="assets/images/hall double bed.jpeg" width="900" height="1600" alt="Double-sharing beds in the hall room" loading="lazy" decoding="async" draggable="false"><figcaption>Hall double sharing</figcaption></figure></a>
+          <a href="gallery.html" class="jp-peek-card"><figure><img src="assets/images/2nd balconony bed.jpeg" width="722" height="1280" alt="Second balcony room with bed" loading="lazy" decoding="async" draggable="false"><figcaption>Second balcony room</figcaption></figure></a>
+          <a href="gallery.html" class="jp-peek-card"><figure><img src="assets/images/kitchen double bed.jpeg" width="965" height="1280" alt="Double-sharing room near the kitchen" loading="lazy" decoding="async" draggable="false"><figcaption>Double sharing room</figcaption></figure></a>
+          <a href="gallery.html" class="jp-peek-card"><figure><img src="assets/images/kitchen.jpeg" width="1280" height="720" alt="The kitchen at Janki PG" loading="lazy" decoding="async" draggable="false"><figcaption>Kitchen</figcaption></figure></a>
+        </div>
+      </div>
+      <div class="reveal mt-4 text-center"><a href="gallery.html"
+          class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-150 border border-maroon-500 text-maroon-500 hover:bg-maroon-50">Open
+          full gallery</a></div>
+    </section>
     <section class="bg-cream py-16 sm:py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="reveal mx-auto max-w-2xl text-center">
@@ -389,7 +573,7 @@
         <div class="mt-12 grid grid-cols-2 gap-4 [perspective:1200px] sm:grid-cols-4">
           <div class="reveal" style="transition-delay: 0ms">
             <div data-tilt="10"
-              class="flex h-full flex-col items-center gap-3 rounded-2xl bg-white px-4 py-6 text-center shadow-[0_15px_30px_-18px_rgba(105,12,43,0.3)] ring-1 ring-maroon-500/5">
+              class="jp-amenity flex h-full flex-col items-center gap-3 rounded-2xl bg-white px-4 py-6 text-center shadow-[0_15px_30px_-18px_rgba(105,12,43,0.3)] ring-1 ring-maroon-500/5">
               <div class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-gold-100 text-maroon-500">
                 <svg width="1em" height="1em" class="h-6 w-6" data-icon="lucide:camera">
                   <symbol id="ai:lucide:camera" viewBox="0 0 24 24">
@@ -408,7 +592,7 @@
           </div>
           <div class="reveal" style="transition-delay: 60ms">
             <div data-tilt="10"
-              class="flex h-full flex-col items-center gap-3 rounded-2xl bg-white px-4 py-6 text-center shadow-[0_15px_30px_-18px_rgba(105,12,43,0.3)] ring-1 ring-maroon-500/5">
+              class="jp-amenity flex h-full flex-col items-center gap-3 rounded-2xl bg-white px-4 py-6 text-center shadow-[0_15px_30px_-18px_rgba(105,12,43,0.3)] ring-1 ring-maroon-500/5">
               <div class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-gold-100 text-maroon-500">
                 <svg width="1em" height="1em" viewBox="0 0 24 24" class="h-6 w-6" data-icon="lucide:door-closed">
                   <use href="#ai:lucide:door-closed"></use>
@@ -419,7 +603,7 @@
           </div>
           <div class="reveal" style="transition-delay: 120ms">
             <div data-tilt="10"
-              class="flex h-full flex-col items-center gap-3 rounded-2xl bg-white px-4 py-6 text-center shadow-[0_15px_30px_-18px_rgba(105,12,43,0.3)] ring-1 ring-maroon-500/5">
+              class="jp-amenity flex h-full flex-col items-center gap-3 rounded-2xl bg-white px-4 py-6 text-center shadow-[0_15px_30px_-18px_rgba(105,12,43,0.3)] ring-1 ring-maroon-500/5">
               <div class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-gold-100 text-maroon-500">
                 <svg width="1em" height="1em" viewBox="0 0 24 24" class="h-6 w-6" data-icon="lucide:users">
                   <use href="#ai:lucide:users"></use>
@@ -430,7 +614,7 @@
           </div>
           <div class="reveal" style="transition-delay: 180ms">
             <div data-tilt="10"
-              class="flex h-full flex-col items-center gap-3 rounded-2xl bg-white px-4 py-6 text-center shadow-[0_15px_30px_-18px_rgba(105,12,43,0.3)] ring-1 ring-maroon-500/5">
+              class="jp-amenity flex h-full flex-col items-center gap-3 rounded-2xl bg-white px-4 py-6 text-center shadow-[0_15px_30px_-18px_rgba(105,12,43,0.3)] ring-1 ring-maroon-500/5">
               <div class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-gold-100 text-maroon-500">
                 <svg width="1em" height="1em" class="h-6 w-6" data-icon="lucide:key-round">
                   <symbol id="ai:lucide:key-round" viewBox="0 0 24 24">
@@ -449,7 +633,7 @@
           </div>
           <div class="reveal" style="transition-delay: 240ms">
             <div data-tilt="10"
-              class="flex h-full flex-col items-center gap-3 rounded-2xl bg-white px-4 py-6 text-center shadow-[0_15px_30px_-18px_rgba(105,12,43,0.3)] ring-1 ring-maroon-500/5">
+              class="jp-amenity flex h-full flex-col items-center gap-3 rounded-2xl bg-white px-4 py-6 text-center shadow-[0_15px_30px_-18px_rgba(105,12,43,0.3)] ring-1 ring-maroon-500/5">
               <div class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-gold-100 text-maroon-500">
                 <svg width="1em" height="1em" class="h-6 w-6" data-icon="lucide:snowflake">
                   <symbol id="ai:lucide:snowflake" viewBox="0 0 24 24">
@@ -468,7 +652,7 @@
           </div>
           <div class="reveal" style="transition-delay: 300ms">
             <div data-tilt="10"
-              class="flex h-full flex-col items-center gap-3 rounded-2xl bg-white px-4 py-6 text-center shadow-[0_15px_30px_-18px_rgba(105,12,43,0.3)] ring-1 ring-maroon-500/5">
+              class="jp-amenity flex h-full flex-col items-center gap-3 rounded-2xl bg-white px-4 py-6 text-center shadow-[0_15px_30px_-18px_rgba(105,12,43,0.3)] ring-1 ring-maroon-500/5">
               <div class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-gold-100 text-maroon-500">
                 <svg width="1em" height="1em" class="h-6 w-6" data-icon="lucide:flame">
                   <symbol id="ai:lucide:flame" viewBox="0 0 24 24">
@@ -484,7 +668,7 @@
           </div>
           <div class="reveal" style="transition-delay: 360ms">
             <div data-tilt="10"
-              class="flex h-full flex-col items-center gap-3 rounded-2xl bg-white px-4 py-6 text-center shadow-[0_15px_30px_-18px_rgba(105,12,43,0.3)] ring-1 ring-maroon-500/5">
+              class="jp-amenity flex h-full flex-col items-center gap-3 rounded-2xl bg-white px-4 py-6 text-center shadow-[0_15px_30px_-18px_rgba(105,12,43,0.3)] ring-1 ring-maroon-500/5">
               <div class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-gold-100 text-maroon-500">
                 <svg width="1em" height="1em" class="h-6 w-6" data-icon="lucide:bed-double">
                   <symbol id="ai:lucide:bed-double" viewBox="0 0 24 24">
@@ -500,7 +684,7 @@
           </div>
           <div class="reveal" style="transition-delay: 420ms">
             <div data-tilt="10"
-              class="flex h-full flex-col items-center gap-3 rounded-2xl bg-white px-4 py-6 text-center shadow-[0_15px_30px_-18px_rgba(105,12,43,0.3)] ring-1 ring-maroon-500/5">
+              class="jp-amenity flex h-full flex-col items-center gap-3 rounded-2xl bg-white px-4 py-6 text-center shadow-[0_15px_30px_-18px_rgba(105,12,43,0.3)] ring-1 ring-maroon-500/5">
               <div class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-gold-100 text-maroon-500">
                 <svg width="1em" height="1em" class="h-6 w-6" data-icon="lucide:zap">
                   <symbol id="ai:lucide:zap" viewBox="0 0 24 24">
@@ -699,6 +883,134 @@
     </section>
     <script
       type="module">document.querySelectorAll(`.marquee-wrapper`).forEach(e => { let t = e.querySelector(`.marquee-track`); if (!t) return; let n = () => t.style.animationPlayState = `paused`, r = () => t.style.animationPlayState = `running`; e.addEventListener(`touchstart`, n, { passive: !0 }), e.addEventListener(`touchend`, r), e.addEventListener(`touchcancel`, r) });</script>
+    <section class="bg-cream py-16 sm:py-24" aria-labelledby="jp-steps-heading">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="text-sm font-semibold uppercase tracking-wide text-gold-600">Moving in</p>
+          <h2 id="jp-steps-heading" class="mt-2 font-display text-3xl font-semibold text-maroon-500 sm:text-4xl">From first message to move-in, in four steps</h2>
+          <p class="mt-3 text-ink/70">No surprises at the door. Here's exactly how booking works.</p>
+        </div>
+        <div class="relative" id="jp-steps"><div class="jp-steps-line" aria-hidden="true"><span></span></div>
+        <ol class="jp-steps">
+          <li class="jp-step reveal">
+            <span class="jp-step-num">1</span>
+            <h3>Message or call</h3>
+            <p>Tell us the room type and move-in date you have in mind. We'll check availability.</p>
+            <a class="jp-step-link" href="https://wa.me/917840030136?text=Hi%2C%20I'm%20interested%20in%20Janki%20PG." target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+          </li>
+          <li class="jp-step reveal" style="transition-delay: 100ms">
+            <span class="jp-step-num">2</span>
+            <h3>See the room</h3>
+            <p>Visit the PG, meet the warden, and look around before you decide.</p>
+            <a class="jp-step-link" href="contact.html">Get directions</a>
+          </li>
+          <li class="jp-step reveal" style="transition-delay: 200ms">
+            <span class="jp-step-num">3</span>
+            <h3>Confirm your bed</h3>
+            <p>Book with one month's security deposit and one month's rent in advance. UPI accepted.</p>
+            <a class="jp-step-link" href="#" data-payment-trigger="true">Pay via UPI</a>
+          </li>
+          <li class="jp-step reveal" style="transition-delay: 300ms">
+            <span class="jp-step-num">4</span>
+            <h3>Move in</h3>
+            <p>Bring your ID documents. The full house rules are shared at check-in.</p>
+            <a class="jp-step-link" href="house-rules.html">Read house rules</a>
+          </li>
+        </ol></div>
+      </div>
+    </section>
+    <section class="bg-maroon-50/40 py-16 sm:py-24" aria-labelledby="jp-faq-heading">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="text-sm font-semibold uppercase tracking-wide text-gold-600">Quick answers</p>
+          <h2 id="jp-faq-heading" class="mt-2 font-display text-3xl font-semibold text-maroon-500 sm:text-4xl">What parents ask us first</h2>
+        </div>
+        <div class="jp-ask">
+          <div class="jp-faq reveal">
+            <details open>
+              <summary>What are the gate timings?</summary>
+              <div class="jp-faq-body">The gate is open from 5:00 AM to 9:30 PM. Visitors sign in at entry.</div>
+            </details>
+            <details>
+              <summary>Who looks after the residents?</summary>
+              <div class="jp-faq-body">Female wardens supervise residents day to day and are on site during posted hours. The premises are covered by CCTV. In an emergency, residents or parents can reach the warden directly.</div>
+            </details>
+            <details>
+              <summary>What is the lowest rent?</summary>
+              <div class="jp-faq-body">4-sharing rooms start at ₹8,499 a month. A/C and Non-A/C rooms are also available in single, double, and triple sharing. See <a href="rooms-and-pricing.html" class="font-semibold text-maroon-500 underline">Rooms &amp; Pricing</a>.</div>
+            </details>
+            <details>
+              <summary>Is electricity included in the rent?</summary>
+              <div class="jp-faq-body">For Non-A/C rooms, yes. For A/C rooms, electricity is billed separately based on usage.</div>
+            </details>
+            <details>
+              <summary>What do I pay to book, and what's the notice period?</summary>
+              <div class="jp-faq-body">One month's security deposit and one month's rent in advance. The notice period before vacating is one month.</div>
+            </details>
+            <details>
+              <summary>Where exactly is Janki PG?</summary>
+              <div class="jp-faq-body">Pocket D, SFS Flats, Mayur Vihar Phase 3, Delhi 110096. The <a href="contact.html" class="font-semibold text-maroon-500 underline">Contact page</a> has a map and directions.</div>
+            </details>
+          </div>
+          <form class="jp-builder reveal" id="jp-builder" style="transition-delay: 120ms" onsubmit="return false">
+            <p class="font-display text-2xl font-semibold">Ask us on WhatsApp in 10 seconds</p>
+            <p class="mt-1 text-sm text-cream/70">Tap your choices and we'll write the message for you.</p>
+            <fieldset>
+              <legend>I am</legend>
+              <div class="jp-pills">
+                <label class="jp-pill"><input type="radio" name="who" value="a parent" checked><span>A parent</span></label>
+                <label class="jp-pill"><input type="radio" name="who" value="a student"><span>A student</span></label>
+                <label class="jp-pill"><input type="radio" name="who" value="a working professional"><span>Working professional</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Room</legend>
+              <div class="jp-pills">
+                <label class="jp-pill"><input type="radio" name="type" value="A/C"><span>A/C</span></label>
+                <label class="jp-pill"><input type="radio" name="type" value="Non-A/C"><span>Non-A/C</span></label>
+                <label class="jp-pill"><input type="radio" name="type" value="" checked><span>Not sure yet</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Sharing</legend>
+              <div class="jp-pills">
+                <label class="jp-pill"><input type="radio" name="share" value="Single"><span>Single</span></label>
+                <label class="jp-pill"><input type="radio" name="share" value="Double" checked><span>Double</span></label>
+                <label class="jp-pill"><input type="radio" name="share" value="Triple"><span>Triple</span></label>
+                <label class="jp-pill"><input type="radio" name="share" value="4"><span>4 sharing</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Move-in</legend>
+              <div class="jp-pills">
+                <label class="jp-pill"><input type="radio" name="when" value="this month" checked><span>This month</span></label>
+                <label class="jp-pill"><input type="radio" name="when" value="next month"><span>Next month</span></label>
+                <label class="jp-pill"><input type="radio" name="when" value="later, just exploring"><span>Later</span></label>
+              </div>
+            </fieldset>
+            <div class="jp-bubble-wrap" aria-live="polite">
+              <p class="sr-only">Message preview:</p>
+              <p class="jp-bubble" id="jp-bubble">Hi, I'm interested in Janki PG.<time id="jp-bubble-time"></time></p>
+            </div>
+            <a class="jp-send" id="jp-send" href="https://wa.me/917840030136?text=Hi%2C%20I'm%20interested%20in%20Janki%20PG." target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.297-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>Send on WhatsApp</a>
+          </form>
+        </div>
+      </div>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "What are the gate timings?", "acceptedAnswer": { "@type": "Answer", "text": "The gate is open from 5:00 AM to 9:30 PM. Visitors sign in at entry." } },
+          { "@type": "Question", "name": "Who looks after the residents?", "acceptedAnswer": { "@type": "Answer", "text": "Female wardens supervise residents day to day and are on site during posted hours. The premises are covered by CCTV. In an emergency, residents or parents can reach the warden directly." } },
+          { "@type": "Question", "name": "What is the lowest rent?", "acceptedAnswer": { "@type": "Answer", "text": "4-sharing rooms start at ₹8,499 a month. A/C and Non-A/C rooms are also available in single, double, and triple sharing." } },
+          { "@type": "Question", "name": "Is electricity included in the rent?", "acceptedAnswer": { "@type": "Answer", "text": "For Non-A/C rooms, yes. For A/C rooms, electricity is billed separately based on usage." } },
+          { "@type": "Question", "name": "What do I pay to book, and what's the notice period?", "acceptedAnswer": { "@type": "Answer", "text": "One month's security deposit and one month's rent in advance. The notice period before vacating is one month." } },
+          { "@type": "Question", "name": "Where exactly is Janki PG?", "acceptedAnswer": { "@type": "Answer", "text": "Pocket D, SFS Flats, Mayur Vihar Phase 3, Delhi 110096." } }
+        ]
+      }
+      </script>
+    </section>
     <section class="relative overflow-hidden bg-maroon-500 py-16 text-center text-cream sm:py-20">
       <div class="pointer-events-none absolute inset-0 -z-10">
         <div class="absolute -left-16 -top-16 h-64 w-64 rounded-full bg-gold-500/20 blur-3xl sm:animate-float-slow">
@@ -714,7 +1026,7 @@
         <div class="mt-8 flex flex-wrap justify-center gap-3"><a
             href="https://wa.me/917840030136?text=Hi%2C%20I'm%20interested%20in%20Janki%20PG." target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-150 bg-gold-500 text-maroon-900 hover:bg-gold-600">Chat
+            class="jp-shine jp-magnet inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-150 bg-gold-500 text-maroon-900 hover:bg-gold-600">Chat
             on WhatsApp</a><a href="tel:+917840030136"
             class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-150 border border-cream text-cream hover:bg-cream/10">Call
             Now</a><a href="enquiry" data-enquiry-trigger="true"
@@ -757,15 +1069,6 @@
     <div class="border-t border-cream/10 px-4 py-4 text-center text-xs text-cream/50 sm:px-6 lg:px-8">&copy; 2026 Janki
       PG. All rights reserved.</div>
   </footer>
-  <a href="https://wa.me/917840030136?text=Hi%2C%20I'm%20interested%20in%20Janki%20PG."
-       target="_blank"
-       rel="noopener noreferrer"
-       class="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-110 active:scale-95 md:hidden"
-       aria-label="Chat on WhatsApp">
-    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M21 11.5a8.38 8.38 0 0 1-.//..." /> <!-- I'll use a simpler icon or just the text/logo if I can't find the path quickly, but a standard SVG is best -->
-    </svg>
-  </a>
   <dialog id="enquiry-modal"
     class="m-auto w-[min(90vw,560px)] rounded-2xl bg-cream p-0 shadow-2xl backdrop:bg-maroon-900/60 backdrop:backdrop-blur-sm">
     <div class="flex items-center justify-between border-b border-maroon-500/10 px-5 py-4">
@@ -789,8 +1092,7 @@
             required autocomplete="name"
             class="w-full rounded-xl border border-maroon-500/20 bg-white px-3.5 py-2.5 text-sm text-ink focus:border-maroon-500 focus:outline-none focus:ring-2 focus:ring-maroon-500/20">
         </div>
-        <div><label for="entry-1517554597" class="mb-1 block text-sm font-medium text-ink">Mobile Number</label><input
-            id="entry-1517554597" name="entry.1517554597" type="tel" autocomplete="tel"
+        <div><label for="entry-1517554597" class="mb-1 block text-sm font-medium text-ink">Mobile Number<span class="text-maroon-500"> *</span></label><input id="entry-1517554597" name="entry.1517554597" type="tel" autocomplete="tel" inputmode="tel" required pattern="[+0-9 \-]{10,15}" title="Enter a 10-digit mobile number"
             class="w-full rounded-xl border border-maroon-500/20 bg-white px-3.5 py-2.5 text-sm text-ink focus:border-maroon-500 focus:outline-none focus:ring-2 focus:ring-maroon-500/20">
         </div>
         <div><label for="entry-968734799" class="mb-1 block text-sm font-medium text-ink">Are You a?</label><select
@@ -959,6 +1261,199 @@
        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.297-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"></path>
     </svg>
   </a>
+  <button type="button" class="jp-top" id="jp-top" aria-label="Back to top">
+    <svg class="jp-ring" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"></circle></svg>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+  <script>
+    /* Homepage motion & interactivity */
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var finePointer = window.matchMedia('(pointer: fine)').matches;
+
+      // scroll progress bar + header shadow
+      var bar = document.getElementById('jp-progress');
+      var header = document.querySelector('header');
+      var ticking = false;
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          var h = document.documentElement.scrollHeight - window.innerHeight;
+          if (bar) bar.style.transform = 'scaleX(' + (h > 0 ? window.scrollY / h : 0) + ')';
+          if (header) header.classList.toggle('jp-scrolled', window.scrollY > 8);
+          ticking = false;
+        });
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // live gate status, in Delhi time (gate 5:00 AM – 9:30 PM)
+      var gate = document.getElementById('jp-gate');
+      var gateText = document.getElementById('jp-gate-text');
+      function updateGate() {
+        if (!gate || !gateText) return;
+        var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+        var hh = +parts.find(function (p) { return p.type === 'hour'; }).value;
+        var mm = +parts.find(function (p) { return p.type === 'minute'; }).value;
+        var mins = hh * 60 + mm, open = mins >= 300 && mins < 1290;
+        gate.classList.toggle('is-closed', !open);
+        gateText.textContent = open ? 'Gate open now · closes at 9:30 PM' : 'Gate closed for the night · opens at 5:00 AM';
+      }
+      updateGate();
+      setInterval(updateGate, 60000);
+
+      // rotating hero word
+      var word = document.getElementById('jp-rotator-word');
+      var words = ['live and study', 'feel safe', 'chase her goals', 'feel at ease'];
+      if (word && !reduce) {
+        var i = 0;
+        setInterval(function () {
+          word.classList.add('is-out');
+          setTimeout(function () {
+            i = (i + 1) % words.length;
+            word.textContent = words[i];
+            word.classList.remove('is-out');
+            word.classList.add('is-in');
+            void word.offsetWidth;
+            word.classList.remove('is-in');
+          }, 350);
+        }, 3200);
+      }
+
+      // count-up numbers
+      var fmt = new Intl.NumberFormat('en-IN');
+      function countUp(el) {
+        var target = +el.dataset.count, start = null, dur = 1400;
+        function step(ts) {
+          if (!start) start = ts;
+          var p = Math.min((ts - start) / dur, 1), v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+          el.textContent = el.dataset.format === 'inr' ? fmt.format(v) : v;
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+      var counters = document.querySelectorAll('[data-count]');
+      if (!reduce && 'IntersectionObserver' in window) {
+        var co = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { countUp(en.target); co.unobserve(en.target); }
+          });
+        }, { threshold: 0.6 });
+        counters.forEach(function (c) { c.textContent = '0'; co.observe(c); });
+      }
+
+      // cursor spotlight on cards
+      if (finePointer && !reduce) {
+        document.querySelectorAll('.jp-spot').forEach(function (card) {
+          card.addEventListener('pointermove', function (e) {
+            var r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+          });
+        });
+      }
+
+      // photo strip: arrows + mouse drag
+      var peek = document.getElementById('jp-peek');
+      if (peek) {
+        document.querySelectorAll('[data-peek]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var card = peek.querySelector('.jp-peek-card');
+            var step = card ? card.getBoundingClientRect().width + 16 : 280;
+            peek.scrollBy({ left: step * +btn.dataset.peek, behavior: reduce ? 'auto' : 'smooth' });
+          });
+        });
+        var down = false, moved = false, sx = 0, sl = 0;
+        peek.addEventListener('pointerdown', function (e) {
+          if (e.pointerType !== 'mouse') return;
+          down = true; moved = false; sx = e.clientX; sl = peek.scrollLeft;
+        });
+        window.addEventListener('pointermove', function (e) {
+          if (!down) return;
+          var dx = e.clientX - sx;
+          if (Math.abs(dx) > 5) { moved = true; peek.classList.add('is-dragging'); }
+          if (moved) peek.scrollLeft = sl - dx;
+        });
+        window.addEventListener('pointerup', function () {
+          if (!down) return;
+          down = false; peek.classList.remove('is-dragging');
+        });
+        // a drag shouldn't count as a click on the photo link
+        peek.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
+        peek.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            peek.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * 280, behavior: reduce ? 'auto' : 'smooth' });
+          }
+        });
+      }
+
+      // move-in steps: line fills and numbers light up as you scroll
+      var stepsWrap = document.getElementById('jp-steps');
+      var stepsFill = stepsWrap && stepsWrap.querySelector('.jp-steps-line span');
+      var stepEls = stepsWrap ? stepsWrap.querySelectorAll('.jp-step') : [];
+      // back-to-top with a ring that tracks page progress
+      var topBtn = document.getElementById('jp-top');
+      var ring = topBtn && topBtn.querySelector('.jp-ring circle');
+      function onScroll2() {
+        if (stepsWrap) {
+          var r = stepsWrap.getBoundingClientRect(), vh = window.innerHeight;
+          var p = reduce ? 1 : Math.min(Math.max((vh * 0.75 - r.top) / (r.height + vh * 0.2), 0), 1);
+          if (stepsFill) stepsFill.style.setProperty('--p', p.toFixed(3));
+          stepEls.forEach(function (s, idx) { s.classList.toggle('is-on', p >= idx / stepEls.length + 0.05 || p === 1); });
+        }
+        if (topBtn) {
+          var h = document.documentElement.scrollHeight - window.innerHeight;
+          topBtn.classList.toggle('is-shown', window.scrollY > 600);
+          if (ring) ring.style.setProperty('--ring', (138.2 * (1 - (h > 0 ? window.scrollY / h : 0))).toFixed(1));
+        }
+      }
+      window.addEventListener('scroll', function () { requestAnimationFrame(onScroll2); }, { passive: true });
+      window.addEventListener('resize', onScroll2);
+      onScroll2();
+      topBtn && topBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        document.getElementById('main-content').focus({ preventScroll: true });
+      });
+
+      // magnetic buttons
+      if (finePointer && !reduce) {
+        document.querySelectorAll('.jp-magnet').forEach(function (btn) {
+          btn.addEventListener('pointermove', function (e) {
+            var r = btn.getBoundingClientRect();
+            var x = (e.clientX - r.left - r.width / 2) * 0.25, y = (e.clientY - r.top - r.height / 2) * 0.35;
+            btn.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+          });
+          btn.addEventListener('pointerleave', function () { btn.style.transform = ''; });
+        });
+      }
+
+      // WhatsApp message builder
+      var builder = document.getElementById('jp-builder');
+      if (builder) {
+        var bubble = document.getElementById('jp-bubble');
+        var send = document.getElementById('jp-send');
+        function val(n) { var el = builder.querySelector('input[name="' + n + '"]:checked'); return el ? el.value : ''; }
+        function buildMsg() {
+          var share = val('share'), type = val('type');
+          var room = share === '4' ? '4 sharing room' : share + ' sharing room';
+          if (type) room = type + ' ' + room;
+          return 'Hi, I\'m ' + val('who') + ' interested in Janki PG.\nRoom: ' + room + '\nMove-in: ' + val('when') + '\nIs a bed available?';
+        }
+        function render(pop) {
+          var msg = buildMsg();
+          var t = new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit' }).format(new Date());
+          bubble.firstChild.nodeValue = msg;
+          document.getElementById('jp-bubble-time').textContent = t;
+          send.href = 'https://wa.me/917840030136?text=' + encodeURIComponent(msg);
+          if (pop && !reduce) { bubble.classList.remove('is-pop'); void bubble.offsetWidth; bubble.classList.add('is-pop'); }
+        }
+        builder.addEventListener('change', function () { render(true); });
+        render(false);
+      }
+    })();
+  </script>
   </body>
 
 </html>
