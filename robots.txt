@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.jankipg.com/sitemap-index.xml
+Sitemap: https://jankipg.com/sitemap-index.xml

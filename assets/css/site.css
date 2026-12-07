@@ -1,0 +1,52 @@
+/* Shared fixes loaded on every page (after style.css) */
+
+/* ---- Header / navigation ----
+   The compiled Tailwind switches to the desktop menu at 768px, where 7 links + 2 buttons
+   don't fit and wrap into the logo. Keep the hamburger menu until 1024px, and stop the
+   desktop items from wrapping. */
+.jp-brand, .jp-navlinks a, .jp-navcta a { white-space: nowrap }
+.jp-navlinks { align-items: center }
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .jp-navlinks, .jp-navcta { display: none !important }
+  #mobile-menu-toggle { display: inline-flex !important }
+  #mobile-menu-panel { display: none !important }
+  #mobile-menu-panel:not(.hidden) { display: block !important }
+}
+
+@media (min-width: 1024px) and (max-width: 1199.98px) {
+  .jp-navlinks a { padding-left: .55rem; padding-right: .55rem }
+  .jp-navcta { gap: .5rem }
+  .jp-navcta a { padding-left: 1rem; padding-right: 1rem }
+}
+
+/* current page marker */
+.jp-navlinks a[aria-current="page"] { position: relative }
+.jp-navlinks a[aria-current="page"]::after {
+  content: ""; position: absolute; left: .75rem; right: .75rem; bottom: .2rem; height: 2px;
+  border-radius: 999px; background: #d4a65b
+}
+@media (min-width: 1024px) and (max-width: 1199.98px) {
+  .jp-navlinks a[aria-current="page"]::after { left: .55rem; right: .55rem }
+}
+
+/* header gains a soft shadow once the page scrolls */
+header.jp-scrolled { box-shadow: 0 10px 30px -18px rgba(105, 12, 43, .45) }
+
+/* keyboard focus that is always visible */
+a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid #690c2b; outline-offset: 2px
+}
+footer a:focus-visible { outline-color: #e0bd85 }
+
+/* ---- Footer ---- */
+.jp-footer-logo { width: 4.5rem; height: 4.5rem }
+
+/* ---- Legal pages ---- */
+.jp-prose { max-width: 48rem; margin: 0 auto; color: rgba(28, 35, 33, .8); line-height: 1.7 }
+.jp-prose h2 { margin-top: 2.25rem; font-family: "Fraunces", ui-serif, Georgia, serif; font-size: 1.5rem; font-weight: 600; color: #690c2b }
+.jp-prose p, .jp-prose ul { margin-top: .75rem }
+.jp-prose ul { padding-left: 1.25rem; list-style: disc }
+.jp-prose li + li { margin-top: .35rem }
+.jp-prose a { color: #690c2b; font-weight: 600; text-decoration: underline; text-underline-offset: 3px }
+.jp-note { margin-top: 1.5rem; padding: 1rem 1.25rem; border-radius: 1rem; background: #f5e8ec; color: #4f0921; font-size: .875rem }
