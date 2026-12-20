@@ -32,9 +32,15 @@
       var room = '';
       try { var m = decodeURIComponent(href.split('text=')[1] || '').match(/Room:\s*([^\n]+)/); room = m ? m[1].trim() : ''; } catch (err) {}
       adsConversion(ADS.whatsapp);
-      track('whatsapp_click', { link_text: label, link_url: href.split('?')[0], room: room, contact_method: 'whatsapp', content_name: 'WhatsApp' }, 'Contact');
+      var waParams = { link_text: label, link_url: href.split('?')[0], contact_method: 'whatsapp', content_name: 'WhatsApp' };
+      if (room) waParams.room = room; // only room cards / chat bookings name a room
+      track('whatsapp_click', waParams, 'Contact');
       // The chat assistant's final "Send on WhatsApp" button is a completed enquiry
-      if (a.hasAttribute('data-jp-lead')) track('generate_lead', { form: 'chatbot', room: room }, 'Lead');
+      if (a.hasAttribute('data-jp-lead')) {
+        var leadParams = { form: 'chatbot' };
+        if (room) leadParams.room = room;
+        track('generate_lead', leadParams, 'Lead');
+      }
     } else if (href.indexOf('tel:') === 0) {
       adsConversion(ADS.call);
       track('call_click', { link_text: label, link_url: href, contact_method: 'call', content_name: 'Phone call' }, 'Contact');
@@ -45,19 +51,24 @@
     }
   }, true);
 
-  // Enquiry form submitted
+  // Enquiry form: count the lead only once it has actually been sent, i.e. when the
+  // page's form script swaps the form for the "Thanks — we've got it!" message.
+  // That happens once per page load (the form is hidden afterwards), so one lead per real submit.
   var form = document.getElementById('enquiry-form');
-  if (form) {
-    form.addEventListener('submit', function () {
-      if (!form.checkValidity()) return;
+  var success = document.getElementById('enquiry-form-success');
+  if (form && success && 'MutationObserver' in window) {
+    var sent = false;
+    new MutationObserver(function (list, obs) {
+      if (sent || success.classList.contains('hidden')) return;
+      sent = true;
+      obs.disconnect();
+      var params = { form: 'enquiry' };
       var room = form.querySelector('[name="entry.660916152"]');
       var type = form.querySelector('[name="entry.1952686436"]');
-      track('generate_lead', {
-        form: 'enquiry',
-        room_preference: room ? room.value : '',
-        room_type: type ? type.value : ''
-      }, 'Lead');
-    });
+      if (room && room.value) params.room_preference = room.value;
+      if (type && type.value) params.room_type = type.value;
+      track('generate_lead', params, 'Lead');
+    }).observe(success, { attributes: true, attributeFilter: ['class'] });
   }
 
   // Soft shadow under the sticky header once the page scrolls
