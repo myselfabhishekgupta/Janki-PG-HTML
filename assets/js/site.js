@@ -8,18 +8,36 @@
     try { if (pixelEvent && typeof fbq === 'function') fbq('track', pixelEvent, params); } catch (e) {}
   }
 
-  // WhatsApp and phone clicks (covers every button, the floating icon and footer links)
+  // Google Ads conversion actions (fired on click, never on page load)
+  var ADS = {
+    whatsapp: 'AW-18646620385/NyOpCJnI4dAdEOGxs7tF',
+    call: 'AW-18646620385/L_YGCJzI4dAdEOGxs7tF'
+  };
+  function adsConversion(sendTo) {
+    try { if (typeof gtag === 'function') gtag('event', 'conversion', { send_to: sendTo }); } catch (e) {}
+  }
+  function isWhatsApp(href) {
+    return /^https?:\/\/(wa\.me|(api\.|web\.)?whatsapp\.com)\//i.test(href) || /^whatsapp:/i.test(href);
+  }
+
+  // WhatsApp and phone clicks. One delegated listener in the capture phase, so it also
+  // catches links added later (chat assistant) and target="_blank" links, and never
+  // blocks or delays the link opening.
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     var href = a.getAttribute('href') || '';
     var label = (a.textContent || a.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 60);
-    if (href.indexOf('https://wa.me/') === 0) {
+    if (isWhatsApp(href)) {
       var room = '';
       try { var m = decodeURIComponent(href.split('text=')[1] || '').match(/Room:\s*([^\n]+)/); room = m ? m[1].trim() : ''; } catch (err) {}
-      track('whatsapp_click', { link_text: label, room: room }, 'Contact');
+      adsConversion(ADS.whatsapp);
+      track('whatsapp_click', { link_text: label, link_url: href.split('?')[0], room: room, contact_method: 'whatsapp', content_name: 'WhatsApp' }, 'Contact');
+      // The chat assistant's final "Send on WhatsApp" button is a completed enquiry
+      if (a.hasAttribute('data-jp-lead')) track('generate_lead', { form: 'chatbot', room: room }, 'Lead');
     } else if (href.indexOf('tel:') === 0) {
-      track('call_click', { link_text: label }, 'Contact');
+      adsConversion(ADS.call);
+      track('call_click', { link_text: label, link_url: href, contact_method: 'call', content_name: 'Phone call' }, 'Contact');
     } else if (a.hasAttribute('data-enquiry-trigger')) {
       track('enquiry_open', { link_text: label });
     } else if (href.indexOf('maps.app.goo.gl') > -1 || href.indexOf('google.com/maps') > -1) {
@@ -167,8 +185,8 @@
     var wait = reduce ? 150 : Math.min(1300, 450 + html.replace(/<[^>]+>/g, '').length * 4);
     setTimeout(function () { t.remove(); bubble('bot', html); busy = false; if (then) then(); }, wait);
   }
-  function sendLink(msg, label) {
-    return '<a class="jp-bot-send" href="' + wa(msg) + '" target="_blank" rel="noopener noreferrer">' + WA_ICON + (label || 'Continue on WhatsApp') + '</a>';
+  function sendLink(msg, label, isLead) {
+    return '<a class="jp-bot-send" href="' + wa(msg) + '"' + (isLead ? ' data-jp-lead' : '') + ' target="_blank" rel="noopener noreferrer">' + WA_ICON + (label || 'Continue on WhatsApp') + '</a>';
   }
 
   function greet() {
@@ -243,7 +261,7 @@
       (visitOnly ? 'I\'d like to visit and see the rooms first.' : (flow.avail ? 'Is a bed available?' : 'Please share availability and when I can visit.'));
     track('chatbot_lead', { room: roomLine, move_in: lead.when, who: lead.who, page_path: location.pathname });
     flow = null;
-    say('Thanks, ' + esc(lead.name) + '! Here\'s your message. Tap to send it on WhatsApp and the team will reply, usually within the hour.<br><br><span style="white-space:pre-line;color:#4b5250">' + esc(msg) + '</span><br>' + sendLink(msg, 'Send on WhatsApp'), function () {
+    say('Thanks, ' + esc(lead.name) + '! Here\'s your message. Tap to send it on WhatsApp and the team will reply, usually within the hour.<br><br><span style="white-space:pre-line;color:#4b5250">' + esc(msg) + '</span><br>' + sendLink(msg, 'Send on WhatsApp', true), function () {
       say('You can visit any day between <b>9 AM and 5 PM</b>. Anything else?', function () { chips(['deposit', 'safety', 'location', 'food']); });
     });
   }
